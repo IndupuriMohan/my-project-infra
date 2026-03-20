@@ -2,15 +2,15 @@ version: '3.8'
 
 services:
   frontend:
-    build: ./my-frontend-app
+    image: 556152726052.dkr.ecr.ap-south-1.amazonaws.com/my-frontend-app:latest
     ports:
       - "80:80"
     restart: always
     environment:
-      - REACT_APP_BACKEND_URL=http://18.223.111.185:8000/api/
+      - REACT_APP_BACKEND_URL=http://backend:8000/api/
 
   backend:
-    build: ./my-backend-app
+    image: 556152726052.dkr.ecr.ap-south-1.amazonaws.com/my-backend-app:latest
     ports:
       - "8000:8000"
     environment:
@@ -19,9 +19,9 @@ services:
       MYSQL_PASSWORD: password
       MYSQL_HOST: db 
       MYSQL_PORT: 3306
-      DJANGO_SECRET_KEY: "3c&=a=*1yqc-bdvzp==%uc*ao4ye!!^7or&ss6+k0wbr5o@l_k"
+      DJANGO_SECRET_KEY: "=ve5a9a^r*8b+jup2eyf&wwe7!=)(!4ad_&#@e5hq25gwlm6f&"
       DJANGO_ALLOWED_HOSTS: "*" 
-      DJANGO_DEBUG: "True" 
+      DJANGO_DEBUG: "False" 
 
     depends_on:
       db:
